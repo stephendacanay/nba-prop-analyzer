@@ -109,4 +109,4 @@ def fetch_team_roster(team_id: str) -> pd.DataFrame:
         rows.append({
             "PLAYER_ID": str(ath["id"]),
             "PLAYER_NAME": ath.get("fullName", "Unknown"),
-            "POSITION": ath.get("position", {}).get("abbreviation", "F
+            "POSITION": ath.get("position", {}).get("abbreviation", "F")
