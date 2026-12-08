@@ -783,9 +783,11 @@ with main_tab3:
     m3.metric(f"Last 5 Over {prop_line}", hit_stats["l5"])
     m4.metric(f"{stat_col} Avg (Season | L5)", f"{hit_stats['avg_all']} | {hit_stats['avg_l5']}")
 
-    if not p_logs_full.empty:
+   if not p_logs_full.empty:
         p_logs_full["Hit Over"] = p_logs_full[stat_col].apply(lambda v: "✅ OVER" if v > prop_line else "❌ UNDER")
-        display_cols = ["GAME_DATE", "MATCHUP", "MIN", "PTS", "REB", "AST", "FG3M", "PRA", stat_col, "Hit Over"]
+        base_cols = ["GAME_DATE", "MATCHUP", "MIN", "PTS", "REB", "AST", "FG3M", "PRA"]
+        extra_cols = [stat_col] if stat_col not in base_cols else []
+        display_cols = base_cols + extra_cols + ["Hit Over"]
         st.dataframe(
             p_logs_full[display_cols].head(15),
             use_container_width=True,
